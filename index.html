@@ -1,72 +1,77 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <!-- Core character encoding, responsive viewport, and browser theme color -->
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0f17" />
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#006874" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#4fd8eb" media="(prefers-color-scheme: dark)">
 
-  <!-- Primary page title, canonical reference, and search/summary metadata -->
-  <title>Kernelite — MILO Microkernel &amp; PRISM Driver Spec Workflow</title>
-  <link rel="canonical" href="https://kernelite.org/" />
-  <meta
-    name="description"
-    content="Kernelite hosts MILO (Microkernel Interface for Linux Operations), a freestanding C++20 AArch64 microkernel with Linux ABI compatibility, and PRISM, an AI workflow for extracting driver specs from Linux kernel sources."
-  />
+  <title>Kernelite — Open-Source Microkernel &amp; Driver Spec Ecosystem</title>
+  <link rel="canonical" href="https://www.google.com/search?q=https://kernelite.org/">
+  <meta name="description" content="Kernelite open-source ecosystem featuring MILO (Microkernel Interface for Linux Operations, a freestanding C++20 microkernel on AArch64 / QEMU virt with Linux ABI compatibility) and PRISM (an AI workflow extracting driver specifications from Linux kernel sources).">
 
-  <!-- Inline SVG data-URI favicon matching the Kernelite dark and accent palette -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121826'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23232d42' stroke-width='2'/%3E%3Cpolygon points='32,14 48,23 48,41 32,50 16,41 16,23' fill='none' stroke='%2360a5fa' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2360a5fa'/%3E%3C/svg%3E"
-  />
+  <!-- Inline SVG data-URI favicon (Option B Cyan + Warm Amber/Orange) -->
+  <link rel="icon" type="image/svg+xml" href="[suspicious link removed]">
 
-  <!-- Open Graph metadata for social previews -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Kernelite" />
-  <meta property="og:url" content="https://kernelite.org/" />
-  <meta property="og:title" content="Kernelite — MILO Microkernel &amp; PRISM Driver Spec Workflow" />
-  <meta
-    property="og:description"
-    content="Explore Kernelite: MILO (freestanding C++20 AArch64 microkernel with Linux AArch64 ABI compatibility) and PRISM (AI workflow extracting driver specs from Linux kernel sources)."
-  />
-  <meta
-    property="og:image"
-    content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230b0f17'/%3E%3Crect x='64' y='64' width='1072' height='502' rx='24' fill='%23121826' stroke='%23232d42' stroke-width='2'/%3E%3Cpolygon points='168,142 204,163 204,205 168,226 132,205 132,163' fill='none' stroke='%2360a5fa' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='168' cy='184' r='10' fill='%2360a5fa'/%3E%3Ctext x='232' y='198' fill='%2360a5fa' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif' font-size='24' font-weight='700' letter-spacing='2'%3EKERNELITE ECOSYSTEM • WORK IN PROGRESS%3C/text%3E%3Ctext x='132' y='316' fill='%23e6edf7' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif' font-size='80' font-weight='800' letter-spacing='-2'%3EKernelite%3C/text%3E%3Ctext x='132' y='388' fill='%239aa7bd' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif' font-size='30'%3EMILO (AArch64 Microkernel) &amp; PRISM (Kernel Driver Spec AI Workflow)%3C/text%3E%3Ctext x='132' y='492' fill='%2360a5fa' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='25'%3Ekernelite.org • github.com/kernelite%3C/text%3E%3C/svg%3E"
-  />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Kernelite preview card highlighting MILO microkernel and PRISM driver spec workflow" />
-
-  <!-- Twitter / X card metadata -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Kernelite — MILO Microkernel &amp; PRISM Driver Spec Workflow" />
-  <meta
-    name="twitter:description"
-    content="Explore Kernelite: MILO (freestanding C++20 AArch64 microkernel with Linux AArch64 ABI compatibility) and PRISM (AI workflow extracting driver specs from Linux kernel sources)."
-  />
-  <meta
-    name="twitter:image"
-    content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230b0f17'/%3E%3Crect x='64' y='64' width='1072' height='502' rx='24' fill='%23121826' stroke='%23232d42' stroke-width='2'/%3E%3Cpolygon points='168,142 204,163 204,205 168,226 132,205 132,163' fill='none' stroke='%2360a5fa' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='168' cy='184' r='10' fill='%2360a5fa'/%3E%3Ctext x='232' y='198' fill='%2360a5fa' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif' font-size='24' font-weight='700' letter-spacing='2'%3EKERNELITE ECOSYSTEM • WORK IN PROGRESS%3C/text%3E%3Ctext x='132' y='316' fill='%23e6edf7' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif' font-size='80' font-weight='800' letter-spacing='-2'%3EKernelite%3C/text%3E%3Ctext x='132' y='388' fill='%239aa7bd' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif' font-size='30'%3EMILO (AArch64 Microkernel) &amp; PRISM (Kernel Driver Spec AI Workflow)%3C/text%3E%3Ctext x='132' y='492' fill='%2360a5fa' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='25'%3Ekernelite.org • github.com/kernelite%3C/text%3E%3C/svg%3E"
-  />
-  <meta name="twitter:image:alt" content="Kernelite preview card highlighting MILO microkernel and PRISM driver spec workflow" />
+  <!-- Open Graph & Twitter preview tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kernelite">
+  <meta property="og:url" content="https://kernelite.org/">
+  <meta property="og:title" content="Kernelite — Open-Source Microkernel &amp; Driver Spec Ecosystem">
+  <meta property="og:description" content="Kernelite open-source ecosystem featuring MILO (freestanding C++20 microkernel on AArch64 / QEMU virt with Linux ABI compatibility) and PRISM (AI workflow extracting driver specs from Linux kernel sources).">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kernelite — Open-Source Microkernel &amp; Driver Spec Ecosystem">
+  <meta name="twitter:description" content="Kernelite open-source ecosystem featuring MILO and PRISM.">
 
   <style>
-    /* Design tokens for the Kernelite dark theme */
+    /* =====================================================================
+       Angular Material 3 Adaptive Tokens — Option B (Cyan + Warm Orange)
+       ===================================================================== */
     :root {
-      --bg: #0b0f17;
-      --surface: #121826;
-      --surface-elevated: #172033;
-      --border: #232d42;
-      --text: #e6edf7;
-      --muted: #9aa7bd;
-      --accent: #60a5fa;
-      --accent-soft: #93c5fd;
-      --accent-bg: rgba(96, 165, 250, 0.12);
-      --accent-border: rgba(96, 165, 250, 0.32);
+      color-scheme: light dark;
+
+      --mat-sys-surface: light-dark(#f9f9ff, #111318);
+      --mat-sys-surface-container-low: light-dark(#f2f3fa, #191c22);
+      --mat-sys-surface-container: light-dark(#eceef6, #1d2027);
+      --mat-sys-surface-container-high: light-dark(#e7e8f0, #232730);
+      --mat-sys-surface-container-highest: light-dark(#e1e2ea, #2e323c);
+
+      --mat-sys-on-surface: light-dark(#191c20, #e2e2e9);
+      --mat-sys-on-surface-variant: light-dark(#43474e, #c4c6cf);
+      --mat-sys-outline: light-dark(#73777f, #8e9099);
+      --mat-sys-outline-variant: light-dark(#c4c6d0, #44474f);
+
+      /* Option B Primary: Systems Cyan */
+      --mat-sys-primary: light-dark(#006874, #4fd8eb);
+      --mat-sys-on-primary: light-dark(#ffffff, #00363d);
+      --mat-sys-primary-container: light-dark(#9eeffd, #004f58);
+      --mat-sys-on-primary-container: light-dark(#001f24, #9eeffd);
+
+      /* Option B Tertiary: Warm Amber / Orange */
+      --mat-sys-tertiary: light-dark(#8b5000, #ffb95a);
+      --mat-sys-on-tertiary: light-dark(#ffffff, #482800);
+      --mat-sys-tertiary-container: light-dark(#ffddb8, #693c00);
+      --mat-sys-on-tertiary-container: light-dark(#2c1600, #ffddb8);
+
+      --mat-radius-sm: 8px;
+      --mat-radius-md: 12px;
+      --mat-radius-lg: 16px;
+      --mat-radius-pill: 9999px;
+      --mat-touch-min: 48px;
+      --mat-ease: cubic-bezier(0.2, 0, 0, 1);
     }
 
-    /* Universal box-sizing reset */
+    html[data-appearance="light"] {
+      color-scheme: light;
+    }
+
+    html[data-appearance="dark"] {
+      color-scheme: dark;
+    }
+
+    html[data-appearance="system"] {
+      color-scheme: light dark;
+    }
+
     *,
     *::before,
     *::after {
@@ -82,617 +87,976 @@
       margin: 0;
       min-height: 100dvh;
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      font-size: 1rem;
       line-height: 1.6;
+      background-color: var(--mat-sys-surface);
+      color: var(--mat-sys-on-surface);
       overflow-x: clip;
       overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms var(--mat-ease), color 180ms var(--mat-ease);
     }
 
-    /* Main centered layout wrapper with responsive padding */
-    .container {
-      width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 1.25rem 1.25rem 2.75rem;
+    code,
+    pre,
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    /* Top navigation bar */
-    .site-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.25rem;
-      padding-bottom: 1.25rem;
-      margin-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      min-height: 44px;
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-
-    .site-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.25rem 0.5rem;
-    }
-
-    .site-nav a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0.4rem 0.65rem;
-      border-radius: 8px;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .site-nav a:hover {
-      color: var(--text);
-      background-color: var(--surface);
-    }
-
-    /* Hero section */
-    .hero {
-      margin-bottom: 3rem;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 0.3rem 0.75rem;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background-color: var(--accent-bg);
-      border: 1px solid var(--accent-border);
-      border-radius: 999px;
-      margin-bottom: 1.1rem;
-    }
-
-    h1 {
-      margin: 0 0 0.85rem;
-      font-size: clamp(2.1rem, 6vw, 3.35rem);
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-    }
-
-    .lead {
-      margin: 0 0 1.65rem;
-      font-size: clamp(1rem, 2.2vw, 1.15rem);
-      color: var(--muted);
-      max-width: 68ch;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      min-height: 44px;
-      padding: 0.7rem 1.2rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      line-height: 1.2;
-      border: 1px solid var(--border);
-      transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn:focus-visible,
-    .site-nav a:focus-visible,
-    .brand:focus-visible,
-    .text-link:focus-visible,
-    footer a:focus-visible {
-      outline: 2px solid var(--accent);
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--mat-sys-primary);
       outline-offset: 2px;
     }
 
-    .btn-primary {
-      background-color: var(--accent);
-      color: #07101d;
-      border-color: var(--accent);
+    /* =====================================================================
+       Top App Bar & Responsive Mobile Menu
+       ===================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background-color: var(--mat-sys-surface-container-low);
+      border-bottom: 1px solid var(--mat-sys-outline-variant);
     }
 
-    .btn-primary:hover {
+    .top-bar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .top-bar-inner {
+        padding: 0.75rem 1.5rem;
+      }
+    }
+
+    .brand-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: var(--mat-touch-min);
+      padding: 0 0.5rem 0 0.25rem;
+      border-radius: var(--mat-radius-sm);
+      color: var(--mat-sys-on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-home:hover {
+      background-color: var(--mat-sys-surface-container-high);
+    }
+
+    .brand-mark-box {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--mat-radius-sm);
+      background-color: var(--mat-sys-primary-container);
+      color: var(--mat-sys-on-primary-container);
+      border: 1px solid var(--mat-sys-outline-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--mat-touch-min);
+      padding: 0 0.8rem;
+      border-radius: var(--mat-radius-pill);
+      color: var(--mat-sys-on-surface-variant);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background-color 150ms var(--mat-ease), color 150ms var(--mat-ease);
+    }
+
+    .nav-link:hover {
+      background-color: var(--mat-sys-surface-container-high);
+      color: var(--mat-sys-on-surface);
+    }
+
+    .appearance-group {
+      display: inline-flex;
+      border: 1px solid var(--mat-sys-outline);
+      border-radius: var(--mat-radius-pill);
+      background-color: var(--mat-sys-surface);
+      overflow: hidden;
+    }
+
+    .appearance-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 0.65rem;
+      border: 0;
+      border-right: 1px solid var(--mat-sys-outline-variant);
+      background-color: transparent;
+      color: var(--mat-sys-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms var(--mat-ease), color 150ms var(--mat-ease);
+    }
+
+    .appearance-btn:last-child {
+      border-right: 0;
+    }
+
+    .appearance-btn:hover {
+      background-color: var(--mat-sys-surface-container-high);
+      color: var(--mat-sys-on-surface);
+    }
+
+    .appearance-btn[aria-pressed="true"] {
+      background-color: var(--mat-sys-primary-container);
+      color: var(--mat-sys-on-primary-container);
+      font-weight: 700;
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--mat-touch-min);
+      height: var(--mat-touch-min);
+      padding: 0;
+      border: 1px solid var(--mat-sys-outline-variant);
+      border-radius: var(--mat-radius-sm);
+      background-color: var(--mat-sys-surface);
+      color: var(--mat-sys-on-surface);
+      cursor: pointer;
+    }
+
+    .menu-btn:hover {
+      background-color: var(--mat-sys-surface-container-high);
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--mat-sys-outline-variant);
+      background-color: var(--mat-sys-surface-container-low);
+      padding: 0.5rem 1rem 1rem;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .mobile-drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--mat-touch-min);
+      padding: 0 0.85rem;
+      border-radius: var(--mat-radius-sm);
+      color: var(--mat-sys-on-surface);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .mobile-drawer-link:hover {
+      background-color: var(--mat-sys-surface-container-high);
+    }
+
+    @media (min-width: 780px) {
+      .desktop-nav {
+        display: flex;
+      }
+
+      .menu-btn,
+      .mobile-drawer {
+        display: none;
+      }
+    }
+
+    /* =====================================================================
+       Page Shell, Hero & Sections
+       ===================================================================== */
+    .page-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    @media (min-width: 640px) {
+      .page-container {
+        padding: 2.25rem 1.5rem 3.5rem;
+      }
+    }
+
+    .hero-surface {
+      background-color: var(--mat-sys-surface-container-low);
+      border: 1px solid var(--mat-sys-outline-variant);
+      border-radius: var(--mat-radius-lg);
+      padding: 1.5rem 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .hero-surface {
+        padding: 2.25rem 2rem;
+        margin-bottom: 2.75rem;
+      }
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--mat-radius-pill);
+      background-color: var(--mat-sys-primary-container);
+      color: var(--mat-sys-on-primary-container);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 5.2vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: var(--mat-sys-on-surface);
+    }
+
+    .hero-lead {
+      margin: 0 0 1.6rem;
+      max-width: 66ch;
+      font-size: clamp(1rem, 1.9vw, 1.12rem);
+      color: var(--mat-sys-on-surface-variant);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 540px) {
+      .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    }
+
+    .btn-filled {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--mat-touch-min);
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--mat-radius-pill);
+      background-color: var(--mat-sys-primary);
+      color: var(--mat-sys-on-primary);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: opacity 150ms var(--mat-ease);
+    }
+
+    .btn-filled:hover {
       opacity: 0.92;
     }
 
-    .btn-secondary {
-      background-color: var(--surface);
-      color: var(--text);
+    .btn-tonal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--mat-touch-min);
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--mat-radius-pill);
+      background-color: var(--mat-sys-tertiary-container);
+      color: var(--mat-sys-on-tertiary-container);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: opacity 150ms var(--mat-ease);
     }
 
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      background-color: var(--surface-elevated);
+    .btn-tonal:hover {
+      opacity: 0.92;
     }
 
-    /* Section spacing and headings */
-    .section {
-      margin-bottom: 3rem;
-      scroll-margin-top: 1.25rem;
+    .btn-outlined {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--mat-touch-min);
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--mat-radius-pill);
+      background-color: transparent;
+      color: var(--mat-sys-on-surface);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      border: 1px solid var(--mat-sys-outline);
+      transition: background-color 150ms var(--mat-ease);
     }
 
-    .section-header {
-      margin-bottom: 1.25rem;
+    .btn-outlined:hover {
+      background-color: var(--mat-sys-surface-container-high);
     }
 
-    .section-eyebrow {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
+    .section-block {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 5.25rem;
     }
 
-    h2.section-title {
-      margin: 0 0 0.4rem;
-      font-size: clamp(1.45rem, 3.2vw, 1.85rem);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+    .section-head {
+      margin-bottom: 1.15rem;
     }
 
-    .section-subtitle {
+    h2 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--mat-sys-on-surface);
+    }
+
+    .section-sub {
       margin: 0;
-      color: var(--muted);
-      font-size: 0.98rem;
       max-width: 68ch;
+      font-size: 0.95rem;
+      color: var(--mat-sys-on-surface-variant);
     }
 
-    /* Two-column project showcase for MILO and PRISM */
-    .projects-grid {
+    /* Subproject cards grid */
+    .two-col-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 1.15rem;
     }
 
-    .project-card {
+    @media (min-width: 800px) {
+      .two-col-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .subproject-card {
+      background-color: var(--mat-sys-surface-container-low);
+      border: 1px solid var(--mat-sys-outline-variant);
+      border-radius: var(--mat-radius-lg);
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-width: 0;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.4rem;
+      gap: 1rem;
     }
 
-    .project-meta {
+    .card-top-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.75rem;
     }
 
-    .repo-tag {
+    .tag-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--mat-radius-sm);
+      background-color: var(--mat-sys-primary-container);
+      color: var(--mat-sys-on-primary-container);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.84rem;
-      color: var(--accent-soft);
-      background-color: var(--accent-bg);
-      border: 1px solid var(--accent-border);
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-    }
-
-    .status-pill {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--muted);
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--border);
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
     }
 
-    .project-card h3 {
-      margin: 0 0 0.5rem;
-      font-size: 1.25rem;
+    .tag-tertiary {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--mat-radius-sm);
+      background-color: var(--mat-sys-tertiary-container);
+      color: var(--mat-sys-on-tertiary-container);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .tag-neutral {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--mat-radius-sm);
+      background-color: var(--mat-sys-surface-container-high);
+      color: var(--mat-sys-on-surface-variant);
+      border: 1px solid var(--mat-sys-outline-variant);
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
+
+    .subproject-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.2rem;
+      font-weight: 700;
       line-height: 1.3;
     }
 
-    .project-card p {
-      margin: 0 0 1rem;
-      font-size: 0.95rem;
-      color: var(--muted);
+    .subproject-card p {
+      margin: 0 0 0.85rem;
+      font-size: 0.93rem;
+      color: var(--mat-sys-on-surface-variant);
     }
 
-    .spec-list {
-      list-style: none;
-      margin: 0 0 1.25rem;
-      padding: 0;
+    .detail-list {
+      margin: 0;
+      padding-left: 1.15rem;
       display: grid;
       gap: 0.45rem;
       font-size: 0.89rem;
-      color: var(--text);
+      color: var(--mat-sys-on-surface-variant);
     }
 
-    .spec-list li {
-      padding-left: 1rem;
-      position: relative;
-      color: var(--muted);
-    }
-
-    .spec-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.58em;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background-color: var(--accent);
-    }
-
-    .spec-list strong {
-      color: var(--text);
+    .detail-list strong {
+      color: var(--mat-sys-on-surface);
       font-weight: 600;
     }
 
     .card-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      padding-top: 0.35rem;
+      gap: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--mat-sys-outline-variant);
     }
 
-    .text-link {
+    .text-action-primary {
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
-      padding: 0.25rem 0.15rem;
-      color: var(--accent);
+      min-height: var(--mat-touch-min);
+      color: var(--mat-sys-primary);
       text-decoration: none;
+      font-size: 0.9rem;
       font-weight: 600;
-      font-size: 0.92rem;
     }
 
-    .text-link:hover {
-      color: var(--accent-soft);
+    .text-action-primary:hover {
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
-    /* Multi-column capability & workflow grid */
-    .grid {
+    .text-action-tertiary {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--mat-touch-min);
+      color: var(--mat-sys-tertiary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .text-action-tertiary:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Three-column architecture & verification cards */
+    .three-col-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 1rem;
     }
 
-    .card {
-      min-width: 0;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.2rem;
+    @media (min-width: 640px) {
+      .three-col-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    .card h3 {
+    @media (min-width: 920px) {
+      .three-col-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .info-card {
+      background-color: var(--mat-sys-surface-container-low);
+      border: 1px solid var(--mat-sys-outline-variant);
+      border-radius: var(--mat-radius-md);
+      padding: 1.15rem;
+    }
+
+    .info-card h3 {
       margin: 0 0 0.4rem;
-      font-size: 1.04rem;
-      line-height: 1.35;
+      font-size: 1.02rem;
+      font-weight: 700;
     }
 
-    .card p {
+    .info-card p {
       margin: 0;
-      font-size: 0.91rem;
-      color: var(--muted);
+      font-size: 0.89rem;
+      color: var(--mat-sys-on-surface-variant);
     }
 
-    /* Architecture & workflow callout strip */
-    .callout {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 10px;
-      padding: 1.15rem 1.25rem;
-      color: var(--muted);
-      font-size: 0.92rem;
+    .cmd-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--mat-radius-sm);
+      background-color: var(--mat-sys-surface-container-high);
+      color: var(--mat-sys-primary);
+      border: 1px solid var(--mat-sys-outline-variant);
+      margin-bottom: 0.55rem;
     }
 
-    .callout strong {
-      color: var(--text);
+    .note-box {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--mat-radius-md);
+      background-color: var(--mat-sys-surface-container-high);
+      border-left: 3px solid var(--mat-sys-tertiary);
+      font-size: 0.88rem;
+      color: var(--mat-sys-on-surface-variant);
+    }
+
+    .note-box strong {
+      color: var(--mat-sys-on-surface);
     }
 
     code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86em;
-      color: var(--accent-soft);
-      background-color: var(--surface-elevated);
-      padding: 0.12rem 0.35rem;
+      font-size: 0.85em;
+      background-color: var(--mat-sys-surface-container-high);
+      color: var(--mat-sys-on-surface);
+      padding: 0.1rem 0.35rem;
       border-radius: 4px;
     }
 
     /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
+    .page-footer {
+      border-top: 1px solid var(--mat-sys-outline-variant);
       padding-top: 1.5rem;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.25rem;
+      flex-direction: column;
+      gap: 0.85rem;
       font-size: 0.875rem;
-      color: var(--muted);
+      color: var(--mat-sys-on-surface-variant);
+    }
+
+    @media (min-width: 720px) {
+      .page-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.25rem 1rem;
+      gap: 0.75rem;
     }
 
-    footer a {
+    .footer-links a {
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
-      padding: 0.2rem 0.1rem;
-      color: var(--muted);
+      min-height: var(--mat-touch-min);
+      color: var(--mat-sys-on-surface-variant);
       text-decoration: none;
-      transition: color 0.15s ease;
     }
 
-    footer a:hover {
-      color: var(--text);
-    }
-
-    /* Tablet and desktop breakpoints */
-    @media (min-width: 640px) {
-      .container {
-        padding: 1.75rem 1.5rem 3.25rem;
-      }
-
-      .hero {
-        margin-bottom: 3.5rem;
-      }
-
-      .section {
-        margin-bottom: 3.5rem;
-      }
-
-      .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 820px) {
-      .projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .grid-3 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 479px) {
-      .actions {
-        flex-direction: column;
-      }
-
-      .btn {
-        width: 100%;
-      }
+    .footer-links a:hover {
+      color: var(--mat-sys-on-surface);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
   </style>
-</head>
-<body>
-  <div class="container">
-    <!-- Top navigation across ecosystem sections and GitHub -->
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Kernelite home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="28" height="28">
-            <rect width="64" height="64" rx="14" fill="#121826" />
-            <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#232d42" stroke-width="2" />
-            <polygon
-              points="32,14 48,23 48,41 32,50 16,41 16,23"
-              fill="none"
-              stroke="#60a5fa"
-              stroke-width="3.5"
-              stroke-linejoin="round"
-            />
-            <circle cx="32" cy="32" r="6" fill="#60a5fa" />
-          </svg>
-        </span>
-        <span>Kernelite</span>
+<style data-bard-injected="true">
+@media screen {
+    html {
+        background-color: #ffffff;
+    }
+    body {
+        padding: 8px 0 24px 0;
+    }
+}
+@media screen and (prefers-color-scheme: dark) {
+    html {
+        background-color: #1f1f1f;
+    }
+}
+@media screen and (max-width: 600px) {
+    body {
+        padding: 4px 0 16px 0;
+        margin: 0 auto;
+    }
+}
+</style></head>
+<body id="top">
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand-home" href="#top">
+        <span class="brand-mark-box" aria-hidden="true">K</span>
+        <span>kernelite</span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="#milo">MILO</a>
-        <a href="#prism">PRISM</a>
-        <a href="https://github.com/kernelite" rel="noopener noreferrer">GitHub</a>
-      </nav>
-    </header>
+      <div class="top-bar-right">
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="#subprojects">Subprojects</a>
+          <a class="nav-link" href="#architecture">Architecture</a>
+          <a class="nav-link" href="#verification">Verification</a>
+          <a class="nav-link" href="https://www.google.com/search?q=https://github.com/kernelite" rel="noopener noreferrer">GitHub</a>
+        </nav>
 
-    <main id="top">
-      <!-- Hero introduction -->
-      <section class="hero" aria-labelledby="hero-heading">
-        <span class="badge">Kernelite Ecosystem • Work in Progress</span>
-        <h1 id="hero-heading">Kernelite</h1>
-        <p class="lead">
-          Open-source systems engineering and kernel analysis work spanning <strong>MILO</strong> (Microkernel Interface for Linux Operations), a freestanding C++20 AArch64 microkernel with Linux AArch64 ABI compatibility, and <strong>PRISM</strong>, an AI workflow for extracting driver specifications from Linux kernel sources.
-        </p>
-
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/kernelite/milo" rel="noopener noreferrer">kernelite/milo</a>
-          <a class="btn btn-secondary" href="https://github.com/kernelite/prism" rel="noopener noreferrer">kernelite/prism</a>
-          <a class="btn btn-secondary" href="https://kernelite.github.io/milo/" rel="noopener noreferrer">MILO Docs</a>
-        </div>
-      </section>
-
-      <!-- Side-by-side overview of MILO and PRISM -->
-      <section id="projects" class="section" aria-labelledby="projects-heading">
-        <div class="section-header">
-          <span class="section-eyebrow">// REPOSITORIES</span>
-          <h2 id="projects-heading" class="section-title">Core Repositories</h2>
-          <p class="section-subtitle">
-            Two complementary repositories under <code>github.com/kernelite</code>: an AArch64 microkernel target and an AI-assisted Linux kernel driver specification pipeline.
-          </p>
+        <div class="appearance-group" role="group" aria-label="Theme appearance">
+          <button type="button" class="appearance-btn" data-mode="system" aria-pressed="true">Auto</button>
+          <button type="button" class="appearance-btn" data-mode="light" aria-pressed="false">Light</button>
+          <button type="button" class="appearance-btn" data-mode="dark" aria-pressed="false">Dark</button>
         </div>
 
-        <div class="projects-grid">
-          <article class="project-card">
-            <div>
-              <div class="project-meta">
-                <span class="repo-tag">kernelite/milo</span>
-                <span class="status-pill">AArch64 • C++20</span>
-              </div>
-              <h3>MILO — Microkernel Interface for Linux Operations</h3>
-              <p>
-                Freestanding C++20 microkernel built for AArch64 (<code>cortex-a53</code> / QEMU <code>virt</code> <code>cortex-a57</code>), combining a hardware abstraction layer and Linux AArch64 <code>svc #0</code> syscall/ABI compatibility with native host testing.
-              </p>
-              <ul class="spec-list">
-                <li><strong>Memory &amp; MMU:</strong> 4-level page tables (<code>TTBR0_EL1</code> / <code>TTBR1_EL1</code>), demand paging, Copy-on-Write fork isolation, FDT-backed PFA, and 8-class slab + compound heap.</li>
-                <li><strong>Linux ABI &amp; I/O:</strong> 84 AArch64 syscalls, <code>PT_INTERP</code> + <code>musl</code> EL0 payloads, <code>Pipe</code>s, <code>AF_UNIX</code>, VFS (<code>rootfs</code>/CPIO, <code>tmpfs</code>, <code>devfs</code>, <code>ext2</code>), and VirtIO-MMIO drivers.</li>
-                <li><strong>Verification:</strong> Host <code>snitch</code> tests with ASan/UBSan and <code>gcovr</code> alongside an interactive <code>milo&gt;</code> QEMU shell.</li>
-              </ul>
-            </div>
-
-            <div class="card-links">
-              <a class="text-link" href="https://github.com/kernelite/milo" rel="noopener noreferrer">Repository -&gt;</a>
-              <a class="text-link" href="https://kernelite.github.io/milo/" rel="noopener noreferrer">Documentation -&gt;</a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-meta">
-                <span class="repo-tag">kernelite/prism</span>
-                <span class="status-pill">AI Workflow • Spec Extraction</span>
-              </div>
-              <h3>PRISM — Linux Kernel Driver Spec Workflow</h3>
-              <p>
-                AI workflow focused on inspecting Linux kernel source trees to extract structured hardware and driver specifications—bridging kernel driver internals with clear documentation and clean-room or user-space implementations.
-              </p>
-              <ul class="spec-list">
-                <li><strong>Source-Grounded Analysis:</strong> Traces Linux kernel driver code, register definitions, device tree/bus bindings, and state transitions directly from kernel sources.</li>
-                <li><strong>Structured Specifications:</strong> Distills scattered C sources and headers into consistent, reviewable driver specs without relying on guesswork.</li>
-                <li><strong>Microkernel Alignment:</strong> Supports documenting hardware interfaces and device behaviors alongside microkernel and HAL design work.</li>
-              </ul>
-            </div>
-
-            <div class="card-links">
-              <a class="text-link" href="https://github.com/kernelite/prism" rel="noopener noreferrer">Repository -&gt;</a>
-              <a class="text-link" href="https://github.com/kernelite/prism#readme" rel="noopener noreferrer">Read README -&gt;</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- MILO technical highlights -->
-      <section id="milo" class="section" aria-labelledby="milo-heading">
-        <div class="section-header">
-          <span class="section-eyebrow">// MILO ARCHITECTURE</span>
-          <h2 id="milo-heading" class="section-title">MILO Subsystem Highlights</h2>
-          <p class="section-subtitle">
-            Compiled with <code>-std=c++20 -ffreestanding -fno-exceptions -fno-rtti</code> with explicit privilege boundaries between <code>EL1</code> kernel space and <code>EL0</code> user space.
-          </p>
-        </div>
-
-        <div class="grid grid-3">
-          <article class="card">
-            <h3>Virtual Memory &amp; CoW</h3>
-            <p>
-              Four-level AArch64 page tables enforcing <code>W^X</code> and <code>PXN</code>/<code>UXN</code>, lazy demand-zero and <code>PageCache</code> faults, and Copy-on-Write address spaces.
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>Linux AArch64 ABI &amp; VFS</h3>
-            <p>
-              <code>svc #0</code> syscall dispatch covering processes, signals, pipes, <code>AF_UNIX</code> sockets, ELF loading with <code>PT_INTERP</code>, and <code>rootfs</code>, <code>tmpfs</code>, <code>devfs</code>, and <code>ext2</code> filesystems.
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>Dual-Target Verification</h3>
-            <p>
-              Runs hardware-independent subsystems on the host via <code>make test-host</code> (<code>snitch</code>, ASan/UBSan, <code>gcovr</code>) and boots on QEMU <code>virt</code> with an interactive <code>milo&gt;</code> shell.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- PRISM workflow & current scope note -->
-      <section id="prism" class="section" aria-labelledby="prism-heading">
-        <div class="section-header">
-          <span class="section-eyebrow">// PRISM WORKFLOW &amp; STATUS</span>
-          <h2 id="prism-heading" class="section-title">Extracting Driver Specs with PRISM</h2>
-          <p class="section-subtitle">
-            Turning complex Linux kernel driver implementations into structured hardware and protocol specifications.
-          </p>
-        </div>
-
-        <div class="grid">
-          <article class="card">
-            <h3>Kernel Source Ingestion &amp; Tracing</h3>
-            <p>
-              Navigates Linux driver source files, headers, bus/MMIO interactions, and initialization paths to capture exact hardware contracts and constraints.
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>Actionable Driver Specs</h3>
-            <p>
-              Produces structured reference artifacts covering registers, state machines, interrupts/queues, and edge cases to guide systems engineering and HAL design.
-            </p>
-          </article>
-        </div>
-
-        <div class="callout" style="margin-top: 1rem;">
-          <strong>Current Development Note:</strong> Both <code>kernelite/milo</code> and <code>kernelite/prism</code> are in active development. In MILO today, board and VirtIO-MMIO drivers (<code>GicV2</code>, <code>Pl011Uart</code>, <code>FwCfgDevice</code>, <code>RamfbDevice</code>, and VirtIO block/net/gpu/input) and filesystems execute inside <code>EL1</code> behind the portable <code>HAL</code> while broader DDK and user-space isolation milestones continue to evolve.
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer with repository and domain links -->
-    <footer>
-      <span>Kernelite — Active early-stage development across MILO &amp; PRISM.</span>
-      <div class="footer-links">
-        <a href="https://github.com/kernelite" rel="noopener noreferrer">GitHub Org</a>
-        <a href="https://github.com/kernelite/milo" rel="noopener noreferrer">milo</a>
-        <a href="https://github.com/kernelite/prism" rel="noopener noreferrer">prism</a>
-        <a href="https://kernelite.github.io/milo/" rel="noopener noreferrer">Docs</a>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
-    </footer>
-  </div>
-</body>
-</html>
+    </div>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+      <div class="mobile-drawer-list">
+        <a class="mobile-drawer-link" href="#subprojects"><span>Subprojects (MILO &amp; PRISM)</span><span>-&gt;</span></a>
+        <a class="mobile-drawer-link" href="#architecture"><span>Architecture</span><span>-&gt;</span></a>
+        <a class="mobile-drawer-link" href="#verification"><span>Verification</span><span>-&gt;</span></a>
+        <a class="mobile-drawer-link" href="https://www.google.com/search?q=https://github.com/kernelite" rel="noopener noreferrer"><span>GitHub Organization</span><span>-&gt;</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <section class="hero-surface" aria-labelledby="main-title">
+      <span class="status-chip">Open-Source Systems · Option B Palette</span>
+      <h1 id="main-title">Kernelite</h1>
+      <p class="hero-lead">
+        Open-source systems ecosystem built around <strong>MILO</strong> (<em>Microkernel Interface for Linux Operations</em>), a freestanding C++20 microkernel for AArch64 / QEMU <code>virt</code> with Linux ABI compatibility, and <strong>PRISM</strong>, an AI workflow extracting driver specifications from Linux kernel sources.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-filled" href="https://github.com/kernelite/milo" rel="noopener noreferrer">kernelite/milo</a>
+        <a class="btn-tonal" href="https://www.google.com/search?q=https://github.com/kernelite/prism" rel="noopener noreferrer">kernelite/prism</a>
+        <a class="btn-outlined" href="https://www.google.com/search?q=https://kernelite.github.io/milo/" rel="noopener noreferrer">MILO Documentation</a>
+      </div>
+    </section>
+
+    <section class="section-block" id="subprojects" aria-labelledby="subprojects-title">
+      <div class="section-head">
+        <h2 id="subprojects-title">Subprojects</h2>
+        <p class="section-sub">
+          Focused repositories under <code>github.com/kernelite</code> for microkernel operations and Linux kernel driver specification extraction.
+        </p>
+      </div>
+
+      <div class="two-col-grid">
+        <article class="subproject-card">
+          <div>
+            <div class="card-top-row">
+              <span class="tag-primary">kernelite/milo</span>
+              <span class="tag-neutral">AArch64 · C++20</span>
+            </div>
+            <h3>MILO — Microkernel Interface for Linux Operations</h3>
+            <p>
+              Freestanding C++20 microkernel for AArch64 (<code>cortex-a53</code> / QEMU <code>virt</code> <code>cortex-a57</code>) pairing an architecture-agnostic HAL and Linux AArch64 syscall ABI compatibility with native host testing.
+            </p>
+            <ul class="detail-list">
+              <li><strong>Memory &amp; Paging:</strong> 4-level <code>TTBR0_EL1</code> / <code>TTBR1_EL1</code> page tables with <code>W^X</code> and <code>PXN</code>/<code>UXN</code>, demand paging, CoW fork isolation, FDT PFA, and slab/compound heap.</li>
+              <li><strong>ABI, VFS &amp; VirtIO:</strong> 84 AArch64 <code>svc #0</code> syscalls, <code>PT_INTERP</code> + <code>musl</code> EL0 binaries, <code>Pipe</code>s, <code>AF_UNIX</code> sockets, VFS (<code>rootfs</code>/CPIO, <code>tmpfs</code>, <code>devfs</code>, <code>ext2</code>), and VirtIO-MMIO block, net, GPU, and input drivers.</li>
+            </ul>
+          </div>
+          <div class="card-links">
+            <a class="text-action-primary" href="https://github.com/kernelite/milo" rel="noopener noreferrer">Repository -&gt;</a>
+            <a class="text-action-primary" href="https://www.google.com/search?q=https://kernelite.github.io/milo/" rel="noopener noreferrer">Docs -&gt;</a>
+          </div>
+        </article>
+
+        <article class="subproject-card">
+          <div>
+            <div class="card-top-row">
+              <span class="tag-tertiary">kernelite/prism</span>
+              <span class="tag-neutral">AI Workflow · Specs</span>
+            </div>
+            <h3>PRISM — Linux Kernel Driver Spec Workflow</h3>
+            <p>
+              AI workflow that analyzes Linux kernel source trees to extract structured hardware and driver specifications for inspection, reference, and systems engineering.
+            </p>
+            <ul class="detail-list">
+              <li><strong>Source Grounding:</strong> Reads Linux kernel driver implementations, hardware bindings, and state flows directly from kernel sources.</li>
+              <li><strong>Structured Specs:</strong> Organizes register behavior, device initialization, queues, and edge cases into clear technical specifications.</li>
+            </ul>
+          </div>
+          <div class="card-links">
+            <a class="text-action-tertiary" href="https://www.google.com/search?q=https://github.com/kernelite/prism" rel="noopener noreferrer">Repository -&gt;</a>
+            <a class="text-action-tertiary" href="https://www.google.com/search?q=https://github.com/kernelite/prism%23readme" rel="noopener noreferrer">README -&gt;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="architecture" aria-labelledby="arch-title">
+      <div class="section-head">
+        <h2 id="arch-title">Architecture Pillars</h2>
+        <p class="section-sub">
+          Clean boundaries across privilege levels, hardware abstractions, and specification tooling.
+        </p>
+      </div>
+
+      <div class="three-col-grid">
+        <article class="info-card">
+          <h3>EL1 Core &amp; HAL</h3>
+          <p>
+            Freestanding C++20 kernel (<code>-ffreestanding -fno-exceptions -fno-rtti</code>) isolating AArch64 assembly and QEMU <code>virt</code> platform glue behind <code>kernel/hal/</code>.
+          </p>
+        </article>
+        <article class="info-card">
+          <h3>EL0 User Space &amp; ABI</h3>
+          <p>
+            Runs isolated <code>TTBR0_EL1</code> tasks, BusyBox or Bash initrds, static/PIE/dynamic <code>musl</code> binaries, and smoke tests over Linux AArch64 syscalls.
+          </p>
+        </article>
+        <article class="info-card">
+          <h3>Source-to-Spec Pipeline</h3>
+          <p>
+            Pairs MILO&#39;s microkernel and driver layer with PRISM&#39;s source-driven driver specification extraction workflow.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="verification" aria-labelledby="verify-title">
+      <div class="section-head">
+        <h2 id="verify-title">Verification &amp; Scope</h2>
+        <p class="section-sub">
+          Dual-target verification in MILO combines native host tests with on-target QEMU <code>virt</code> execution.
+        </p>
+      </div>
+
+      <div class="three-col-grid">
+        <div class="info-card">
+          <span class="cmd-pill">make test-host</span>
+          <p>
+            Runs native <code>snitch</code> unit tests with ASan/UBSan and generates <code>gcovr</code> coverage reports across portable kernel subsystems.
+          </p>
+        </div>
+        <div class="info-card">
+          <span class="cmd-pill">make run</span>
+          <p>
+            Boots <code>build/kernel.bin</code> with initrd and <code>ext2</code> disk image on QEMU <code>virt</code> (<code>cortex-a57</code>) with the interactive <code>milo&gt;</code> shell.
+          </p>
+        </div>
+        <div class="info-card">
+          <span class="cmd-pill">make quality</span>
+          <p>
+            Runs <code>clang-format</code> checks, SPDX license header checks, <code>clang-tidy</code> lint reports, and <code>test-host</code> prior to <code>make commit</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>Current Scope:</strong> Both <code>kernelite/milo</code> and <code>kernelite/prism</code> are actively evolving. In MILO today, hardware/VirtIO drivers and filesystems execute in <code>EL1</code> behind the portable <code>HAL</code> while broader isolation and DDK milestones progress.
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div>
+      <span><strong>Kernelite</strong> — MILO is licensed under <code>GPL-3.0-only</code>; active open-source development.</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.google.com/search?q=https://github.com/kernelite" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/kernelite/milo" rel="noopener noreferrer">kernelite/milo</a>
+      <a href="https://www.google.com/search?q=https://github.com/kernelite/prism" rel="noopener noreferrer">kernelite/prism</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "kernelite-appearance";
+      const buttons = Array.from(document.querySelectorAll(".appearance-btn"));
+      const root = document.documentElement;
+
+      function applyMode(mode, persist) {
+        const valid = mode === "light" || mode === "dark" ? mode : "system";
+        root.setAttribute("data-appearance", valid);
+        buttons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-mode") === valid));
+        });
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, valid);
+          } catch (e) {
+            // Ignore storage restrictions
+          }
+        }
+      }
+
+      let savedMode = "system";
+      try {
+        savedMode = localStorage.getItem(STORAGE_KEY) || "system";
+      } catch (e) {
+        savedMode = "system";
+      }
+      applyMode(savedMode, false);
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyMode(btn.getAttribute("data-mode") || "system", true);
+        });
+      });
+
+      const menuToggle = document.getElementById("menu-toggle");
+      const mobileDrawer = document.getElementById("mobile-drawer");
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener("click", function () {
+          const isOpen = mobileDrawer.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        mobileDrawer.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mobileDrawer.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+    })();
+  </script>
+
+<script data-bard-injected="true" data-bard-page-paginator="true">'use strict';(function(){function E(a){return a.classList&&a.classList.contains("page")&&!(a.parentElement&&a.parentElement.closest(".page"))}function u(){return Array.from(r.querySelectorAll(".page")).filter(E)}function v(a){return a.querySelector(":scope > .page-content")}function t(a){return a.scrollHeight-a.clientHeight<=1}function F(a){return a&&a.children.length&&a.clientHeight?(a.lastElementChild.getBoundingClientRect().bottom-a.getBoundingClientRect().top)/a.clientHeight:0}function Q(a,b){var c=
+[[1E3,"m"],[900,"cm"],[500,"d"],[400,"cd"],[100,"c"],[90,"xc"],[50,"l"],[40,"xl"],[10,"x"],[9,"ix"],[5,"v"],[4,"iv"],[1,"i"]],d="";for(let [e,f]of c)for(;a>=e;)d+=f,a-=e;return b?d.toUpperCase():d}function R(a){var b=[];a=[...a];var c=0,d=0,e=[];for(var f of a)e.push(d),d+=f.length;for(e.push(d);c<a.length;)if(f=x.get(a[c])){d=c;for(var g=0;d<a.length&&x.get(a[d])&&x.get(a[d]).nu===f.nu;)g=g*10+x.get(a[d]).v,d++;b.push({start:e[c],end:e[d],value:g,kind:"dec",nu:f.nu});c=d}else if(!/[ivxlcdm]/i.test(a[c])||
+c!==0&&/\p{L}/u.test(a[c-1]))c++;else{for(g=c;g<a.length&&/[ivxlcdm]/i.test(a[g]);)g++;let h=a.slice(c,g).join("");if((g===a.length||!/\p{L}/u.test(a[g]))&&S.test(h)&&h.length>0){f=b;d=f.push;c=e[c];var k=e[g];let m={i:1,v:5,x:10,l:50,c:100,d:500,m:1E3},l=0,n=h.toLowerCase();for(let q=0;q<n.length;q++){let p=m[n[q]];l+=p<(m[n[q+1]]||0)?-p:p}d.call(f,{start:c,end:k,value:l,kind:"roman",upper:h===h.toUpperCase()})}c=g}return b}function z(a){return a.querySelector(":scope > .page-footer, :scope > footer")}
+function G(a){a=r.createTreeWalker(a,NodeFilter.SHOW_TEXT);for(var b=[],c="",d;d=a.nextNode();){let e=d.nodeValue,f=0;for(let g of R(e))c+=e.slice(f,g.start)+"#",f=g.end,b.push(Object.assign(g,{node:d}));c+=e.slice(f)}return{toks:b,skeleton:c.replace(/\s+/g," ").trim()}}function A(a,b,c){return b==="right"?a.length-1-c:c}function H(a,b){if(!b||b.node!==a.node)return null;var c=a.node.nodeValue;return a.start<b.start?c.slice(a.end,b.start):c.slice(b.end,a.start)}function I(a){return a!==null&&a.length<=
+12&&!/[\u2014\u2013\u2022|]|page|p\u00e1g|seite|sec|part/i.test(a)}function T(a){var b=[];a.forEach((f,g)=>{(f=z(f))&&b.push(Object.assign({pos:g},G(f)))});if(!b.length||b.some(f=>f.toks.length===0))return null;var c=Math.min(...b.map(f=>f.toks.length)),d=b.length===1?[1]:[1,-1];for(let f of["right","left"])for(let g=0;g<c;g++){let k=b.map(l=>l.toks[A(l.toks,f,g)]);if(!k.every(l=>l.kind===k[0].kind&&l.nu===k[0].nu))continue;let h=k.map((l,n)=>l.value-(b[n].pos+1));if(!h.every(l=>l===h[0]))continue;
+let m=h[0];if(b.length===1&&m!==0)continue;if(b.length===1){var e=A(b[0].toks,f,g);let l=b[0].toks[e-1],n=b[0].toks[e+1];if(l&&l.value===1&&(!n||n.value!==1)&&I(H(l,b[0].toks[e])))continue}c=0;e=null;for(let l of d){if(!b.every(q=>{var p=A(q.toks,f,g)+l;return(q=q.toks[p])&&q.value===a.length+m}))continue;let n=b.map(q=>{var p=A(q.toks,f,g);return H(q.toks[p],q.toks[p+l])});if(n.every(q=>q!==null&&q===n[0])&&I(n[0])){c=l;e=n[0];break}}return{align:f,r:g,totalRel:c,k:m,sep:e,kind:k[0].kind,nu:k[0].nu||
+null}}return null}function U(a){var b=u(),c=b.length+a.k,d=0;b.forEach((e,f)=>{if(e=z(e)){({toks:e}=G(e));var g=A(e,a.align,a.r);if(e[g]){f=[[e[g],f+1+a.k]];a.totalRel&&e[g+a.totalRel]&&f.push([e[g+a.totalRel],c]);f.sort((k,h)=>h[0].start-k[0].start);for(let [k,h]of f)f=k.node.nodeValue,e=f.slice(0,k.start),g=k.kind==="roman"?Q(h,k.upper):(new Intl.NumberFormat("en-u-nu-"+k.nu,{useGrouping:!1})).format(h),e=e+g+f.slice(k.end),e!==f&&(k.node.nodeValue=e,d++)}}});return d}function V(a){return a.tHead?
+a.tHead:(a=(a=a.tBodies[0])&&a.rows[0])&&Array.from(a.cells).every(b=>b.tagName==="TH")?a:null}function W(a){for(var b=0;b<8&&a;b++){if(a.tagName==="TABLE")return(b=a.tBodies[0])&&b.rows.length>1?{kind:"table",table:a,body:b}:null;if(a.children.length>1){b=a.firstElementChild.getBoundingClientRect();if(a.lastElementChild.getBoundingClientRect().top>=b.bottom-4)return{kind:"container",el:a};if(Array.from(a.children).some(c=>{if(c.children.length<=1)return!1;var d=c.firstElementChild.getBoundingClientRect();
+return c.lastElementChild.getBoundingClientRect().top>=d.bottom-4}))return{kind:"multicol",el:a};break}a=a.firstElementChild}return null}function B(a,b,c){for(var d=[];b&&b!==a;b=b.parentElement)d.unshift(b);if(!d.length)return{top:c,inner:c};b=a=null;for(let e of d)d=e.cloneNode(!1),d.removeAttribute("id"),a?b.appendChild(d):(a=d,c.insertBefore(d,c.firstChild)),b=d;return{top:a,inner:b}}function w(a){return a?X.test(a.tagName)?!0:a.children.length<=3&&a.querySelector("h1, h2, h3, h4, h5, h6")?a.getBoundingClientRect().height<=
+64:!1:!1}function Y(a,b,c,d){var e=0;for(let g=0;g<2E3&&!t(c)&&a.children.length>0;g++){let k=a.lastElementChild,h=a.children.length===1;var f;(f=h)||(f=c,f=(k.getBoundingClientRect().top-f.getBoundingClientRect().top)/f.clientHeight<.85);if(f){f=J(a,k,b,c);if(f.m){e+=f.m;if(d&&f.kind)for(let m of f.kind.split("+"))d.add(m);continue}if(h)break}b.insertBefore(k,b.firstChild);e++;for(d&&d.add("nested");a.children.length>1&&w(a.lastElementChild);)b.insertBefore(a.lastElementChild,b.firstChild),e++}return e}
+function J(a,b,c,d){d=d||a;var e=W(b);if(!e)return{m:0};if(e.kind==="table"){var f=V(e.table),g=f&&f.parentElement===e.body?2:1;let {top:n,inner:q}=B(a,e.table.parentElement,c);var k=e.table.cloneNode(!1);k.removeAttribute("id");e.table.tHead&&k.appendChild(e.table.tHead.cloneNode(!0));b=e.body.cloneNode(!1);var h=null;f&&f.parentElement===e.body&&(h=f.cloneNode(!0),b.appendChild(h));k.appendChild(b);for(f=0;!t(d)&&e.body.rows.length>g;)b.insertBefore(e.body.rows[e.body.rows.length-1],h?h.nextSibling:
+b.firstChild),f++;if(f&&(t(d)||a.children.length===1))return q.insertBefore(k,q.firstChild),{m:f,kind:"table-rows"};if(f)for(d=h?1:0;b.rows.length>d;)e.body.appendChild(b.rows[d]);n!==c&&n.remove();return{m:0}}if(e.kind==="multicol"){b=Array.from(e.el.children);let {top:n,inner:q}=B(a,e.el,c);e=b.map(p=>{p=p.cloneNode(!1);p.removeAttribute("id");q.appendChild(p);return p});g=0;a=a.children.length===1||Array.from(a.children).slice(0,-1).every(w);for(k=0;k<2E3&&!t(d);k++){h=-1;f=-Infinity;for(let p=
+0;p<b.length;p++){if(b[p].children.length<=(a?1:0))continue;let K=b[p].lastElementChild.getBoundingClientRect().bottom;K>f&&(f=K,h=p)}if(h<0)break;f=b[h];h=e[h];h.insertBefore(f.lastElementChild,h.firstChild);for(g++;f.children.length>0&&w(f.lastElementChild);)h.insertBefore(f.lastElementChild,h.firstChild),g++}k=b.some(p=>p.children.length>0);if(g&&k&&(t(d)||a))return{m:g,kind:"multicol"};if(g)for(d=0;d<b.length;d++)for(;e[d].firstElementChild;)b[d].appendChild(e[d].firstElementChild);n!==c&&n.remove();
+return{m:0}}var {top:m,inner:l}=B(a,e.el,c);g=new Set;b=Y(e.el,l,d,g);a=a.children.length===1||Array.from(a.children).slice(0,-1).every(w);if(b&&(t(d)||a))return e.el.tagName==="OL"&&(c=parseInt(e.el.getAttribute("start")||"1",10),l.setAttribute("start",String(c+e.el.children.length))),c=g.size?Array.from(g).join("+"):"nested",{m:b,kind:c};if(b)for(;l.firstElementChild;)e.el.appendChild(l.firstElementChild);m!==c&&m.remove();return{m:0}}function Z(a){var b=v(a),c=a.cloneNode(!1);c.removeAttribute("id");
+c.setAttribute("data-paginated","true");var d=b.cloneNode(!1);d.removeAttribute("id");c.appendChild(d);var e=z(a);e&&c.appendChild(e.cloneNode(!0));a.parentNode.insertBefore(c,a.nextSibling);a=0;e=new Set;for(let f=0;f<2E3&&!t(b)&&b.lastElementChild;f++){let g=b.lastElementChild,k=b.children.length===1||Array.from(b.children).slice(0,-1).every(w);if(k||(g.getBoundingClientRect().top-b.getBoundingClientRect().top)/b.clientHeight<.85){let h=J(b,g,d,b);if(h.m){a+=h.m;for(let m of h.kind.split("+"))e.add(m);
+continue}if(k)break}d.insertBefore(g,d.firstChild);a++;for(e.add("blocks");b.children.length>1&&w(b.lastElementChild);)d.insertBefore(b.lastElementChild,d.firstChild),a++}return a===0||d.childNodes.length===0?(c.remove(),{split:!1,kind:"unsplittable"}):{split:!0,kind:Array.from(e).join("+"),stillOverflowsPx:b.scrollHeight-b.clientHeight}}function L(a,b){var c=v(a);if(!c)return 0;for(var d=0;F(c)<.6;){let f=u()[b+1];var e=a;if(!(e&&f&&e.parentNode===f.parentNode&&e.getAttribute("class")===f.getAttribute("class")&&
+!!z(e)===!!z(f)&&v(e)&&v(f)))break;for(e=v(f);e.firstChild;)c.appendChild(e.firstChild);f.remove();d++}return d}function C(a){var b=v(a);if(!b||b.scrollHeight-b.clientHeight>165)return!1;var c=r.defaultView||window,d=c.getComputedStyle(a),e=a.style.paddingTop,f=a.style.paddingBottom,g=b.style.lineHeight,k=Array.from(b.children).slice(1),h=k.map(l=>l.style.marginTop);parseFloat(d.paddingTop)>46&&(a.style.paddingTop="12mm");parseFloat(d.paddingBottom)>31&&(a.style.paddingBottom="8mm");k.forEach(l=>
+{!w(l.previousElementSibling)&&parseFloat(c.getComputedStyle(l).marginTop)>10&&(l.style.marginTop="10px")});if(t(b))return!0;d=Array.from(b.querySelectorAll("th, td"));var m=d.map(l=>[l.style.paddingTop,l.style.paddingBottom]);b.style.lineHeight="1.32";d.forEach(l=>{var n=c.getComputedStyle(l);parseFloat(n.paddingTop)>4&&(l.style.paddingTop="4px");parseFloat(n.paddingBottom)>4&&(l.style.paddingBottom="4px")});if(t(b))return!0;b.style.lineHeight=g;d.forEach((l,n)=>{l.style.paddingTop=m[n][0];l.style.paddingBottom=
+m[n][1]});a.style.paddingTop=e;a.style.paddingBottom=f;k.forEach((l,n)=>{l.style.marginTop=h[n]});return!1}async function D(){r.fonts&&r.fonts.ready&&await r.fonts.ready;await Promise.all(Array.from(r.images).map(a=>a.complete?null:new Promise(b=>{a.onload=a.onerror=b})))}function aa(){var a=0;for(let b of Array.from(r.querySelectorAll(".page-content"))){let c=b.clientWidth;if(c)for(let d of Array.from(b.querySelectorAll("table"))){let e=!1,f=()=>d.getBoundingClientRect().width>c+1||d.scrollWidth>
+c+1,g=()=>{var k=Array.from(d.querySelectorAll("th"));return k.length<3||!k.some(h=>(r.defaultView||window).getComputedStyle(h).whiteSpace==="nowrap")?!1:Array.from(d.rows[0]?d.rows[0].cells:[]).some(h=>h.getBoundingClientRect().width<130&&h.innerText.trim().length>20)};if(f()||g())d.querySelectorAll("th").forEach(k=>{k.style.whiteSpace="normal"}),e=!0;f()&&(d.querySelectorAll("td").forEach(k=>{(r.defaultView||window).getComputedStyle(k).whiteSpace==="nowrap"&&k.innerText.trim().length>12&&(k.style.whiteSpace=
+"normal")}),e=!0);f()&&(d.style.width="100%",d.style.tableLayout="fixed",d.querySelectorAll("th, td").forEach(k=>{k.style.overflowWrap="break-word";k.style.wordBreak="break-word"}),e=!0);e&&a++}}return a}async function M(a){r=a||document;await D();a=aa();var b=u();a={pagesBefore:b.length,splits:[],merged:0,tablesFitted:a,unsplittable:0,scheme:null,footersRewritten:0};if(!b.length)return a;b=T(b);a.scheme=b;var c=0;for(let f=0;f<u().length&&c<60;f++){let g=u()[f],k=v(g);if(!k)continue;t(k)&&F(k)<.6&&
+(a.merged+=L(g,f));if(t(k))continue;if(f===u().length-1&&C(g)){a.squeezed=(a.squeezed||0)+1;continue}var d=Z(g);if(d.split){c++;a.splits.push({page:f+1,kind:d.kind});if(d=u()[f+1])a.merged+=L(d,f+1);!t(k)&&C(g)&&(a.squeezed=(a.squeezed||0)+1)}else C(g)?a.squeezed=(a.squeezed||0)+1:a.unsplittable++}var e=u();e.forEach((f,g)=>{g===e.length-1?(f.style.breakAfter="auto",f.style.pageBreakAfter="auto"):(f.style.removeProperty("break-after"),f.style.removeProperty("page-break-after"))});a.pagesAfter=e.length;
+(c||a.merged)&&b&&(a.footersRewritten=U(b));return a}function N(a){for(let b of Array.from(a||[])){if(b.type===CSSRule.MEDIA_RULE){a=b.media.mediaText;let c=a.split(",").map(d=>{d=d.trim();return/^(only\s+)?print\b/i.test(d)?d.replace(/^(only\s+)?print/i,"all"):/^(only\s+)?screen\b/i.test(d)||/^not\s+print\b/i.test(d)?"not all":d}).join(", ");c!==a&&(b.media.mediaText=c)}b.cssRules&&N(b.cssRules)}}function ba(a){for(let b of Array.from(a.styleSheets)){let c;try{c=b.cssRules}catch(d){continue}N(c)}}
+async function ca(a=300,b=2E3){r=document;await D();await new Promise(c=>{function d(){clearTimeout(e);clearTimeout(f);g.disconnect();c()}var e=setTimeout(d,a),f=setTimeout(d,b),g=new MutationObserver(()=>{clearTimeout(e);e=setTimeout(d,a)});g.observe(document.documentElement,{subtree:!0,attributes:!0,attributeFilter:["src","style"]})});await D()}function da(a){r=document;var b=u();if(!b.length)return!1;var c=b[0].parentNode;if(!b.every(f=>f.parentNode===c))return!1;a=Array.from(a.querySelectorAll(".page")).filter(E);
+if(!a.length)return!1;var d=b[b.length-1].nextSibling,e=document.createDocumentFragment();for(let f of a)e.appendChild(document.importNode(f,!0));b.forEach(f=>f.remove());c.insertBefore(e,d);return!0}function ea(a){var b=a.querySelector('style[data-bard-print-reset="true"]');b||(b=a.createElement("style"),b.setAttribute("data-bard-injected","true"),b.setAttribute("data-bard-print-reset","true"),b.textContent=":where(table) { font-size: inherit; line-height: inherit; font-weight: inherit; font-style: inherit; font-variant: inherit; } :where(.page) { width: 210mm; height: 297mm; } @media print { html, body { padding: 0 !important; margin: 0 !important; border: none !important; background: none !important; } .page { margin: 0 !important; border: none !important; break-after: page; page-break-after: always; } .page:last-of-type { break-after: auto !important; page-break-after: auto !important; } }",
+(a.head||a.documentElement).appendChild(b))}function O(a){var b=Array.from(a.querySelectorAll("style")).map(e=>e.textContent||"").join("\n").match(/@page\s*\{[^}]*\bsize\s*:\s*([^;!}]+)/i);if(b){var c=b[1].trim().replace(/\s+/g," "),d=b="";/^(?:a4\s+)?landscape$/i.test(c)?(b="297mm",d="210mm"):/^(?:a4\s+)?portrait$/i.test(c)||/^a4$/i.test(c)?(b="210mm",d="297mm"):/^letter\s+landscape$/i.test(c)?(b="11in",d="8.5in"):/^letter(?:\s+portrait)?$/i.test(c)?(b="8.5in",d="11in"):(c=c.split(" "),c.length===
+2&&/^[\d.]+(mm|cm|in|pt|px)$/i.test(c[0])&&/^[\d.]+(mm|cm|in|pt|px)$/i.test(c[1])&&(b=c[0],d=c[1]));b&&d&&(c=a.querySelector('style[data-bard-page-size-sync="true"]'),c||(c=a.createElement("style"),c.setAttribute("data-bard-injected","true"),c.setAttribute("data-bard-page-size-sync","true"),(a.head||a.documentElement).appendChild(c)),c.textContent=`.page { width: ${b} !important; height: ${d} !important; }`)}}async function fa(){ea(document);O(document);var a=document.createElement("iframe");a.setAttribute("aria-hidden",
+"true");a.setAttribute("tabindex","-1");a.style.cssText="position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0;visibility:hidden;pointer-events:none;";document.body.appendChild(a);try{let b=null;try{b=a.contentDocument}catch(h){b=null}if(!b){let h=performance.now(),m=await M(document);m.ms=Math.round(performance.now()-h);m.measuredInFrame=!1;m.applied=!!(m.splits.length||m.merged||m.squeezed||m.tablesFitted);return m}let c=document.documentElement.cloneNode(!0);c.querySelectorAll("script").forEach(h=>
+h.remove());c.removeAttribute("data-bard-pagination-done");b.replaceChild(b.adoptNode(c),b.documentElement);let d=Array.from(b.querySelectorAll('link[rel="stylesheet"]'));await Promise.all(d.map(h=>h.sheet?Promise.resolve():new Promise(m=>{h.addEventListener("load",m,{once:!0});h.addEventListener("error",m,{once:!0});setTimeout(m,1500)})));ba(b);O(b);let e=b.querySelector(".page");if(e&&b.defaultView){let h=b.defaultView.getComputedStyle(e),m=Math.round(parseFloat(h.width))||794,l=Math.round(parseFloat(h.height))||
+1123;m>100&&l>100&&(a.style.width=m+"px",a.style.height=l+"px")}let f=performance.now(),g=await M(b);g.ms=Math.round(performance.now()-f);g.measuredInFrame=!0;(g.splits.length||g.merged||g.squeezed||g.tablesFitted)&&da(b)&&(g.applied=!0);r=document;let k=u();k.forEach((h,m)=>{m===k.length-1?(h.style.breakAfter="auto",h.style.pageBreakAfter="auto"):(h.style.removeProperty("break-after"),h.style.removeProperty("page-break-after"))});return g}finally{a.remove(),r=document}}async function P(){var a=document.documentElement;
+try{if(r=document,u().length){await ca();var b=await fa(),c={};for(let e of b.splits)for(let f of e.kind.split("+"))c[f]=(c[f]||0)+1;b.merged&&(c["underflow-merge"]=b.merged);var d={pagesBefore:b.pagesBefore,pagesAfter:b.pagesAfter===void 0?b.pagesBefore:b.pagesAfter,splits:b.splits.length,kinds:c,unsplittable:b.unsplittable,footerScheme:!!b.scheme,footersRewritten:b.footersRewritten,applied:!!b.applied,measuredInFrame:!!b.measuredInFrame,ms:b.ms};window.__bardPagePaginatorReport=d;console.info("[bard-page-paginator]",
+JSON.stringify(d));a.setAttribute("data-bard-pagination-done","1")}else a.setAttribute("data-bard-pagination-done","skipped")}catch(e){console.error("[bard-page-paginator] failed",e),a.setAttribute("data-bard-pagination-done","error")}}if(!window.__bardPagePaginatorStarted){window.__bardPagePaginatorStarted=!0;var r=document,X=/^H[1-6]$/,y="latn arab arabext beng deva fullwide gujr guru khmr knda laoo mlym mymr orya tamldec telu thai tibt hanidec".split(" "),x=new Map;for(let a of y){let b;try{b=
+new Intl.NumberFormat("en-u-nu-"+a,{useGrouping:!1})}catch(c){continue}for(y=0;y<=9;y++){let c=b.format(y);[...c].length!==1||x.has(c)||x.set(c,{nu:a,v:y})}}var S=/^(m{0,3})(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$/i;document.readyState==="complete"?P():window.addEventListener("load",P,{once:!0})}})();
+</script><script data-bard-injected="true">
+(function() {
+  async function fetchFifeImageBlobUsingAlr(urlString) {
+    if (urlString.startsWith('blob:') || urlString.startsWith('data:')) {
+      throw new Error('Input URL is already a blob or data URL.');
+    }
+    var url = new URL(urlString, window.location.href);
+    url.searchParams.set('alr', 'yes');
+    for (var i = 0; i < 5; i++) {
+      var response = await fetch(url.toString(), {credentials: 'include'});
+      if (!response.ok) {
+        throw new Error('Fetch received not OK response: ' + response.status);
+      }
+      var contentType = response.headers.get('content-type');
+      if (!contentType || !contentType.startsWith('text/plain')) {
+        var blob = await response.blob();
+        if (blob.size > 0 && blob.type.startsWith('image/')) {
+          return blob;
+        }
+        throw new Error('Fetched blob is not a valid image.');
+      }
+      url = new URL(await response.text());
+    }
+    throw new Error('Exceeded maximum number of redirects.');
+  }
+
+  async function updateImageSourcesUsingAlr() {
+    var imgs = Array.from(document.querySelectorAll('img'));
+    await Promise.all(imgs.map(async function(img) {
+      if (img.src && img.src.includes('googleusercontent')) {
+        try {
+          var blob = await fetchFifeImageBlobUsingAlr(img.src);
+          img.src = URL.createObjectURL(blob);
+        } catch (e) {}
+      }
+    }));
+
+    var elements = document.querySelectorAll('[style*="googleusercontent"]');
+    var urlRegex = /url\((['"]?)(https?:\/\/.*?googleusercontent.*?)\1\)/;
+    await Promise.all(Array.from(elements).map(async function(el) {
+      var bg = el.style.backgroundImage;
+      var match = bg ? bg.match(urlRegex) : null;
+      if (match && match[2]) {
+        try {
+          var blob = await fetchFifeImageBlobUsingAlr(match[2]);
+          var blobUrl = URL.createObjectURL(blob);
+          el.style.backgroundImage = bg.replace(match[2], blobUrl);
+        } catch (e) {}
+      }
+    }));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateImageSourcesUsingAlr);
+  } else {
+    updateImageSourcesUsingAlr();
+  }
+})();
+</script></body></html>
